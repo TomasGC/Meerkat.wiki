@@ -75,7 +75,8 @@ ollama pull devstral-small-2
 curl http://localhost:11434/api/tags
 ```
 
-Tested with Ollama 0.17.1. The latest release on 2026-10-25 is 0.40.11, not yet tried (see Troubleshooting).
+Installed version checked on 2026-10-25: 0.40.11, the latest release that day. The live prompt tests were last run on an
+earlier version (0.17.1). If `winget` leaves an old version in place, see Troubleshooting.
 
 Hardware: on a 31.5 GB laptop with 4 GB of VRAM the analyzer model runs mostly on the CPU. The full live prompt run
 (76 cases) takes about 41 minutes. Keep other heavy processes (SQL Server, Android Studio, an emulator) closed during it.
@@ -141,7 +142,7 @@ If the second command ends in `N skipped`, the model server was unreachable: tha
 | `go install` downloads Go 1.26 or 1.27 | gosec and OSV-Scanner require a newer Go and Go fetches the toolchain itself | Expected; the toolchains take about 1.1 GB under `~/go/pkg/mod/golang.org` |
 | Gitleaks: `version constraints conflict ... declares its path as` | The repository moved but its `go.mod` keeps the old path | Install `github.com/zricethezav/gitleaks/v8@v8.30.1` |
 | `gosec`, `osv-scanner` or `gitleaks`: command not found | `~/go/bin` is not on the Git Bash `PATH` | `export PATH="$HOME/go/bin:$PATH"` |
-| `winget upgrade Ollama.Ollama` reports success but `ollama --version` is unchanged | The installer exits without replacing the files (seen twice, with the app stopped and with `--force`) | Download `OllamaSetup.exe` from ollama.com/download and run it by hand |
+| `winget install` or `winget upgrade Ollama.Ollama` downloads the installer and prints `Successfully installed`, but `ollama --version` is unchanged and the files keep their old dates | The winget run does not replace the installed files; the cause was not found. Seen twice on Windows 11 (0.17.1 to 0.40.11), with the app stopped and with `--force` | Uninstall Ollama, download `OllamaSetup.exe` from ollama.com/download, run it by hand, then check `ollama --version`. This fixed it |
 | Trivy takes minutes and the disk fills | First run downloads a 1.6 GB vulnerability database to `%LOCALAPPDATA%\trivy` | Expected once; delete the folder to reclaim it |
 | Opengrep: `unknown option --metrics` | Not in this build | Use `--disable-version-check` instead |
 | Opengrep finds nothing in a new folder | It scans only git-tracked files by default | `git add` the files, or pass the flag for untracked files |
