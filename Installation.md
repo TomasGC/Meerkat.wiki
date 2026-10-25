@@ -75,11 +75,14 @@ ollama pull devstral-small-2
 curl http://localhost:11434/api/tags
 ```
 
-Installed version checked on 2026-10-25: 0.40.11, the latest release that day. The live prompt tests were last run on an
-earlier version (0.17.1). If `winget` leaves an old version in place, see Troubleshooting.
+Installed version checked on 2026-10-25: 0.40.11, the latest release that day. The full live run on that version
+(`pytest -m live_ai`, 124 tests): 116 passed, 7 xfailed (known false positives, pinned on purpose) and 1 failed, the
+`prompt_injection` clean-twin case, which is known to be flaky. If `winget` leaves an old version in place, see
+Troubleshooting.
 
-Hardware: on a 31.5 GB laptop with 4 GB of VRAM the analyzer model runs mostly on the CPU. The full live prompt run
-(76 cases) takes about 41 minutes. Keep other heavy processes (SQL Server, Android Studio, an emulator) closed during it.
+Hardware: on a 31.5 GB laptop with 4 GB of VRAM the analyzer model runs mostly on the CPU. The 76 live prompt cases took
+about 41 minutes on an earlier Ollama; the full `live_ai` run of 124 tests took 2 h 7 min on 0.40.11 with 13 GB of RAM
+free. Keep other heavy processes (SQL Server, Android Studio, an emulator) closed during it.
 The agents work without Ollama: mechanical checks still run and the semantic pass is skipped.
 
 ## Analyzer tools (optional)
@@ -129,7 +132,7 @@ tools are single binaries. It earns its place in one case: proving that a fresh 
 ```bash
 cd <meerkat checkout>
 python -m pytest -q -m "not live_ai"     # about 3 minutes, needs no model and no analyzer tool
-python -m pytest -q -m live_ai           # needs Ollama and the model; about 41 minutes
+python -m pytest -q -m live_ai           # needs Ollama and the model; 2 h 7 min on the reference laptop
 ```
 
 If the second command ends in `N skipped`, the model server was unreachable: that is not a pass.
